@@ -1,0 +1,32 @@
+<div class="food-container">
+  {% for food in food_items %}
+
+  <div class="food-card">
+    {% if food.image %}
+    <img
+      src="/static/{{ food.image }}"
+      alt="{{ food.name }}"
+      width="200"
+      height="150"
+      style="object-fit: cover; border-radius: 10px"
+    />
+    {% endif %}
+
+    <h3>{{ food.name }}</h3>
+
+    <p>{{ food.description }}</p>
+
+    <h4>Rs. {{ food.price }}</h4>
+
+    <!-- Add to Cart Button -->
+    <form action="/cart/add/{{ food.id }}" method="POST">
+      <button type="submit" class="btn">Add to Cart</button>
+    </form>
+  </div>
+
+  {% else %}
+
+  <p>No food items available right now.</p>
+
+  {% endfor %}
+</div>

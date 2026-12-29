@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Food - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Hist Canteen - Admin Panel</h1>
+
+      <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/menu">Food Menu</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h2>Edit Food Item</h2>
+
+      <form action="/admin/food/edit/{{ food.id }}" method="POST">
+        <input
+          type="text"
+          name="name"
+          value="{{ food.name }}"
+          placeholder="Food Name"
+          required
+        />
+
+        <br /><br />
+
+        <textarea name="description" placeholder="Food Description">
+{{ food.description or '' }}</textarea
+        >
+
+        <br /><br />
+
+        <input
+          type="number"
+          name="price"
+          value="{{ food.price }}"
+          step="0.01"
+          min="0.01"
+          required
+        />
+
+        <br /><br />
+
+        <button type="submit" class="btn">Update Food</button>
+      </form>
+    </main>
+  </body>
+</html>
+<!doctype html>
+<html>
+  <head>
+    <title>Edit Food - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Hist Canteen - Admin Panel</h1>
+
+      <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/menu">Food Menu</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h2>Edit Food Item</h2>
+
+      <form
+        action="/admin/food/edit/{{ food.id }}"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <input
+          type="text"
+          name="name"
+          value="{{ food.name }}"
+          placeholder="Food Name"
+          required
+        />
+
+        <br /><br />
+
+        <textarea name="description" placeholder="Food Description">
+{{ food.description or '' }}</textarea
+        >
+
+        <br /><br />
+
+        <input
+          type="number"
+          name="price"
+          value="{{ food.price }}"
+          step="0.01"
+          min="0.01"
+          required
+        />
+
+        <br /><br />
+
+        <h3>Current Food Image</h3>
+
+        {% if food.image %}
+        <img
+          src="/static/{{ food.image }}"
+          alt="{{ food.name }}"
+          width="200"
+          height="150"
+          style="object-fit: cover; border-radius: 10px"
+        />
+        {% else %}
+        <p>No image uploaded yet.</p>
+        {% endif %}
+
+        <br /><br />
+
+        <label for="image">Choose New Image:</label>
+
+        <br /><br />
+
+        <input
+          type="file"
+          id="image"
+          name="image"
+          accept=".jpg,.jpeg,.png,.webp"
+        />
+
+        <br /><br />
+
+        <button type="submit" class="btn">Update Food</button>
+      </form>
+    </main>
+  </body>
+</html>

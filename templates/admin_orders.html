@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Admin - Manage Orders</title>
+
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      .order-card {
+        background: white;
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 850px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .status {
+        display: inline-block;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+
+      .pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      .preparing {
+        background: #cfe2ff;
+        color: #084298;
+      }
+
+      .ready {
+        background: #d1e7dd;
+        color: #0f5132;
+      }
+
+      .completed {
+        background: #198754;
+        color: white;
+      }
+
+      .cancelled {
+        background: #f8d7da;
+        color: #842029;
+      }
+
+      select {
+        padding: 8px;
+        margin: 10px;
+      }
+
+      button {
+        padding: 9px 16px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Manage Student Orders</h1>
+
+    <a href="/admin">Back to Admin Dashboard</a>
+
+    <hr />
+
+    {% if orders %} {% for order in orders %}
+
+    <div class="order-card">
+      <h2>Order #{{ order.id }}</h2>
+
+      <p>Student ID: {{ order.student_id }}</p>
+
+      <p>Total: Rs. {{ order.total_price }}</p>
+
+      <p>
+        Status:
+
+        <span class="status {{ order.status|lower }}">
+          {{ order.status }}
+        </span>
+      </p>
+
+      <p>Date: {{ order.created_at }}</p>
+
+      <h3>Ordered Items</h3>
+
+      {% for item in order.order_items %}
+
+      <p>
+        {{ item.food_name }} × {{ item.quantity }} — Rs. {{ item.unit_price *
+        item.quantity }}
+      </p>
+
+      {% endfor %}
+
+      <hr />
+
+      {% if order.status != "Cancelled" %}
+
+      <form action="/admin/orders/update/{{ order.id }}" method="POST">
+        <label for="status-{{ order.id }}"> Update Order Status: </label>
+
+        <select id="status-{{ order.id }}" name="status" required>
+          {% if order.status == "Pending" %}
+          <option value="Pending" selected>Pending</option>
+          {% else %}
+          <option value="Pending">Pending</option>
+          {% endif %} {% if order.status == "Preparing" %}
+          <option value="Preparing" selected>Preparing</option>
+          {% else %}
+          <option value="Preparing">Preparing</option>
+          {% endif %} {% if order.status == "Ready" %}
+          <option value="Ready" selected>Ready</option>
+          {% else %}
+          <option value="Ready">Ready</option>
+          {% endif %} {% if order.status == "Completed" %}
+          <option value="Completed" selected>Completed</option>
+          {% else %}
+          <option value="Completed">Completed</option>
+          {% endif %}
+        </select>
+
+        <button type="submit">Update Status</button>
+      </form>
+
+      {% else %}
+
+      <p>
+        <strong> This order was cancelled by the student. </strong>
+      </p>
+
+      {% endif %}
+    </div>
+
+    {% endfor %} {% else %}
+
+    <p>No orders found.</p>
+
+    {% endif %}
+  </body>
+</html>

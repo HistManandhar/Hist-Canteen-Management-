@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Student Dashboard - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body>
+    <header>
+      <h1>Hist Canteen</h1>
+    </header>
+
+    <main class="hero">
+      <h2>Welcome, {{ student_name }}!</h2>
+
+      <p>You have successfully logged in.</p>
+
+      <!-- Student Order Notification -->
+      <div class="admin-notifications">
+        <h2>🔔 Order Updates</h2>
+
+        <p>Check your latest order status and see when your food is ready.</p>
+
+        <a href="/orders" class="btn">Track My Orders</a>
+      </div>
+
+      <br />
+
+      <a href="/menu" class="btn">Browse Food Menu</a>
+
+      <a href="/cart" class="btn">My Cart</a>
+
+      <a href="/logout" class="btn">Logout</a>
+    </main>
+  </body>
+</html>

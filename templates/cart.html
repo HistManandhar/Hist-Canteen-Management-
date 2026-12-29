@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Shopping Cart</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+
+  <body>
+    <h1>My Shopping Cart</h1>
+
+    <a href="/menu">Continue Shopping</a>
+
+    <hr />
+
+    {% if cart_items %} {% for item in cart_items %}
+
+    <div class="food-card">
+      {% if item.image %}
+      <img src="/static/{{ item.image }}" alt="{{ item.name }}" width="120" />
+      {% endif %}
+
+      <h3>{{ item.name }}</h3>
+
+      <p>Price: Rs. {{ item.price }}</p>
+
+      <!-- Quantity Controls -->
+      <div class="quantity-controls">
+        <form action="/cart/update/{{ item.id }}" method="POST">
+          <input type="hidden" name="action" value="decrease" />
+          <button type="submit">−</button>
+        </form>
+
+        <span>{{ item.quantity }}</span>
+
+        <form action="/cart/update/{{ item.id }}" method="POST">
+          <input type="hidden" name="action" value="increase" />
+          <button type="submit">+</button>
+        </form>
+      </div>
+
+      <p>Subtotal: Rs. {{ item.subtotal }}</p>
+      <form action="/cart/remove/{{ item.id }}" method="POST">
+        <button type="submit" class="btn">Remove Item</button>
+      </form>
+    </div>
+
+    <hr />
+
+    {% endfor %}
+
+    <h2>Total: Rs. {{ total_price }}</h2>
+    <form
+      action="/cart/place-order"
+      method="POST"
+      onsubmit="return confirm('Are you sure you want to confirm this order?');"
+    >
+      <button type="submit" class="btn">Confirm Order</button>
+    </form>
+
+    {% else %}
+
+    <p>Your cart is empty.</p>
+
+    {% endif %}
+  </body>
+</html>

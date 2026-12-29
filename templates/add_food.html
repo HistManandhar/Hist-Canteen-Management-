@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Add Food - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Hist Canteen - Admin Panel</h1>
+
+      <nav>
+        <a href="/admin">Dashboard</a>
+        <a href="/menu">Food Menu</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <h2>Add New Food Item</h2>
+
+      <form
+        action="/admin/food/add"
+        method="POST"
+        enctype="multipart/form-data"
+      >
+        <input type="text" name="name" placeholder="Food Name" required />
+
+        <br /><br />
+
+        <textarea name="description" placeholder="Food Description"></textarea>
+
+        <br /><br />
+
+        <input
+          type="number"
+          name="price"
+          placeholder="Price (Rs.)"
+          min="0.01"
+          step="0.01"
+          required
+        />
+
+        <br /><br />
+
+        <label for="image">Food Image:</label>
+
+        <br /><br />
+
+        <input
+          type="file"
+          id="image"
+          name="image"
+          accept=".jpg,.jpeg,.png,.webp"
+        />
+
+        <br /><br />
+
+        <button type="submit" class="btn">Save Food</button>
+      </form>
+    </main>
+  </body>
+</html>

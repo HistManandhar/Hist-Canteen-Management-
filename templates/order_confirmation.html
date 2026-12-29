@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Confirmation - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+    <style>
+      .confirmation-card {
+        max-width: 600px;
+        margin: 40px auto;
+        padding: 30px;
+        text-align: center;
+        background: #f5fff5;
+        border-radius: 12px;
+      }
+
+      .success-icon {
+        font-size: 60px;
+        color: green;
+      }
+
+      .order-details {
+        text-align: left;
+        margin-top: 25px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="confirmation-card">
+      <div class="success-icon">✓</div>
+
+      <h1>Order Confirmed!</h1>
+
+      <p>Thank you for ordering from Hist Canteen.</p>
+
+      <hr />
+
+      <div class="order-details">
+        <h2>Order Details</h2>
+
+        <p>
+          <strong>Order ID:</strong>
+          #{{ order.id }}
+        </p>
+
+        <p>
+          <strong>Total Amount:</strong>
+          Rs. {{ order.total_price }}
+        </p>
+
+        <p>
+          <strong>Status:</strong>
+          {{ order.status }}
+        </p>
+
+        <p>
+          <strong>Order Date:</strong>
+          {{ order.created_at }}
+        </p>
+
+        <h3>Ordered Items</h3>
+
+        {% for item in order.order_items %}
+
+        <p>
+          {{ item.food_name }} × {{ item.quantity }} — Rs. {{ item.unit_price *
+          item.quantity }}
+        </p>
+
+        {% endfor %}
+      </div>
+
+      <hr />
+
+      <a href="/orders" class="btn"> Track My Order </a>
+
+      <br /><br />
+
+      <a href="/menu">Continue Shopping</a>
+    </div>
+  </body>
+</html>

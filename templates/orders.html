@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - Hist Canteen</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+
+    <style>
+      .order-card {
+        max-width: 850px;
+        margin: 20px auto;
+        padding: 20px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .tracking {
+        display: flex;
+        justify-content: space-between;
+        gap: 5px;
+        margin: 25px 0;
+      }
+
+      .tracking-step {
+        flex: 1;
+        text-align: center;
+        padding: 10px 3px;
+        border-bottom: 5px solid #ccc;
+        color: #777;
+        font-size: 13px;
+      }
+
+      .tracking-step.active {
+        border-color: green;
+        color: green;
+        font-weight: bold;
+      }
+
+      .status-badge {
+        display: inline-block;
+        padding: 8px 14px;
+        background: #e8f5e9;
+        color: green;
+        border-radius: 20px;
+        font-weight: bold;
+      }
+
+      .order-details-btn {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 18px;
+        background: #198754;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+      }
+
+      .update-message {
+        color: #198754;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>My Order History</h1>
+
+    <a href="/menu">Back to Menu</a>
+
+    <hr />
+
+    {% if orders %} {% for order in orders %}
+
+    <div class="order-card" data-order-id="{{ order.id }}">
+      <h2>Order #{{ order.id }}</h2>
+
+      <p>
+        Total Amount:
+        <strong>Rs. {{ order.total_price }}</strong>
+      </p>
+
+      <p>
+        Current Status:
+        <span class="status-badge order-status" aria-live="polite">
+          {{ order.status }}
+        </span>
+      </p>
+
+      <p>Date: {{ order.created_at }}</p>
+
+      <h3>Order Progress</h3>
+
+      <div class="tracking">
+        <div
+          class="tracking-step {% if order.status in ['Pending', 'Preparing', 'Ready', 'Completed'] %}active{% endif %}"
+          data-step="Pending"
+        >
+          1. Pending
+        </div>
+
+        <div
+          class="tracking-step {% if order.status in ['Preparing', 'Ready', 'Completed'] %}active{% endif %}"
+          data-step="Preparing"
+        >
+          2. Preparing
+        </div>
+
+        <div
+          class="tracking-step {% if order.status in ['Ready', 'Completed'] %}active{% endif %}"
+          data-step="Ready"
+        >
+          3. Ready
+        </div>
+
+        <div
+          class="tracking-step {% if order.status == 'Completed' %}active{% endif %}"
+          data-step="Completed"
+        >
+          4. Completed
+        </div>
+      </div>
+
+      <h3>Ordered Items</h3>
+
+      {% for item in order.order_items %}
+      <p>
+        {{ item.food_name }} × {{ item.quantity }} — Rs. {{ item.unit_price *
+        item.quantity }}
+      </p>
+      {% endfor %}
+
+      <a href="/orders/confirmation/{{ order.id }}" class="order-details-btn">
+        View Order Details
+      </a>
+
+      <div class="cancel-section">
+        {% if order.status == "Pending" %}
+        <form
+          action="/orders/cancel/{{ order.id }}"
+          method="POST"
+          onsubmit="
+            return confirm('Are you sure you want to cancel this order?');
+          "
+        >
+          <button type="submit" class="btn">Cancel Order</button>
+        </form>
+        {% endif %}
+      </div>
+
+      <p class="update-message"></p>
+    </div>
+
+    <hr />
+
+    {% endfor %} {% else %}
+
+    <p>You have not placed any orders yet.</p>
+
+    {% endif %}
+
+    <script>
+      async function updateOrderStatuses() {
+        try {
+          const response = await fetch("/orders/status-updates");
+
+          if (!response.ok) {
+            return;
+          }
+
+          const data = await response.json();
+
+          if (!data.orders) {
+            return;
+          }
+
+          data.orders.forEach(function (order) {
+            const card = document.querySelector(
+              '[data-order-id="' + order.id + '"]',
+            );
+
+            if (!card) {
+              return;
+            }
+
+            const statusElement = card.querySelector(".order-status");
+            const oldStatus = statusElement.textContent.trim();
+
+            if (oldStatus === order.status) {
+              return;
+            }
+
+            // Update status text
+            statusElement.textContent = order.status;
+
+            // Update progress steps
+            const steps = ["Pending", "Preparing", "Ready", "Completed"];
+            const currentIndex = steps.indexOf(order.status);
+
+            card.querySelectorAll(".tracking-step").forEach(function (step) {
+              const stepIndex = steps.indexOf(step.dataset.step);
+
+              if (currentIndex >= 0 && stepIndex <= currentIndex) {
+                step.classList.add("active");
+              } else {
+                step.classList.remove("active");
+              }
+            });
+
+            // Update cancellation button
+            const cancelSection = card.querySelector(".cancel-section");
+
+            if (order.status !== "Pending") {
+              cancelSection.innerHTML = "";
+            }
+
+            // Display notification
+            const message = card.querySelector(".update-message");
+
+            message.textContent = "Order status updated: " + order.status;
+          });
+        } catch (error) {
+          console.error("Order status update failed:", error);
+        }
+      }
+
+      // Check for updates every 10 seconds
+      setInterval(updateOrderStatuses, 10000);
+    </script>
+  </body>
+</html>
